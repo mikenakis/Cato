@@ -5,7 +5,6 @@
 		<LangVersion>Default</LangVersion>
 		<Configurations>Debug;Release</Configurations>
 		<OutputType>Exe</OutputType>
-		<ApplicationIcon>Cato.ico</ApplicationIcon>
 
 		<!-- Packing properties -->
 		<PackAsTool>True</PackAsTool>
@@ -17,7 +16,6 @@
 		<Authors>MikeNakis</Authors>
 		<Description>A static file web server with live-reload for development</Description>
 		<Copyright>Copyright © Mike Nakis. All rights reserved.</Copyright>
-		<PackageIcon>Cato-Logo.png</PackageIcon>
 		<PackageReadmeFile>README.md</PackageReadmeFile>
 		<RepositoryUrl>https://github.com/mikenakis/Cato.git</RepositoryUrl>
 		<PublishRepositoryUrl>True</PublishRepositoryUrl>
@@ -53,7 +51,8 @@
 		</When>
 		<Otherwise>
 			<ItemGroup>
-				<PackageReference Include="MikeNakis.Kit-$(PackagesConfiguration)" Version="5.1.*" PrivateAssets="All" />
+				<!-- [Claude] This reference must not have PrivateAssets="All", because packing a .NET tool leaves out the assemblies of such references, and the tool then fails to start. -->
+				<PackageReference Include="MikeNakis.Kit-$(PackagesConfiguration)" Version="5.1.*" />
 			</ItemGroup>
 		</Otherwise>
 	</Choose>
@@ -68,7 +67,8 @@
 		</When>
 		<Otherwise>-->
 			<ItemGroup>
-				<PackageReference Include="MikeNakis.Clio-$(PackagesConfiguration)" Version="6.3.0" PrivateAssets="All" />
+				<!-- [Claude] This reference must not have PrivateAssets="All", because packing a .NET tool leaves out the assemblies of such references, and the tool then fails to start. -->
+				<PackageReference Include="MikeNakis.Clio-$(PackagesConfiguration)" Version="6.3.0" />
 			</ItemGroup>
 		<!--</Otherwise>
 	</Choose>-->
@@ -86,7 +86,6 @@
 		<!-- PEARL: Visual Studio will show these items in "Solution Explorer", as if they are in the project directory,
 		    even though they are NOT. The "Visible=false" magical incantation is necessary to prevent this. -->
 		<None Include="..\LICENSE.md" Pack="True" PackagePath="/" Visible="false" />
-		<None Include="..\Cato-Logo.png" Pack="True" PackagePath="/" Visible="false" />
 		<None Include="..\README-for-nuget.md" Pack="True" PackagePath="/README.md" Visible="false" />
 	</ItemGroup>
 

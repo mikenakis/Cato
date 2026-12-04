@@ -13,7 +13,7 @@ public sealed class DevWebServerMain
 	static void Main( string[] arguments )
 	{
 		StartupProjectDirectory.Initialize();
-		ConsoleHelpers.Run( false, () => run( arguments ) );
+		ConsoleHelpers.Run( () => run( arguments ) );
 	}
 
 	static int run( string[] arguments )
